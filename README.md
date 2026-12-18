@@ -4,10 +4,10 @@
 
 <h1 align="center">LiveNowDC</h1>
 
-<p align="center">Overlay de transmissão de tela ancorado ao Discord Desktop, com salas WebRTC ponto a ponto de até 1080p a 60 fps.</p>
+<p align="center">Overlay de transmissão de tela ancorado ao Discord Desktop, com salas online simples e transmissão WebRTC ponto a ponto de até 1080p a 60 fps.</p>
 
 <p align="center">
-  <a href="https://github.com/gfmir100/LiveNowDC-Updates/releases/latest"><strong>⬇️ Baixar a versão mais recente</strong></a>
+  <a href="https://github.com/gfmir100/LiveNowDC-Updates/releases/latest"><strong>⬇️ Baixar a versão mais recente (v1.1.0)</strong></a>
 </p>
 
 ---
@@ -16,9 +16,35 @@
 
 Este é o **canal público de atualizações e downloads** do LiveNowDC.
 
-- Aqui ficam **somente os pacotes prontos** (Releases) e este README de download.
+- Aqui ficam **somente os pacotes prontos** (Releases), este README e o ícone.
 - O **código-fonte é privado** e não é publicado neste repositório.
-- Cada nova versão é publicada como uma Release com o arquivo `LiveNowDC-vX.Y.Z-win32-x64.zip`.
+- Cada nova versão é publicada como uma Release com o arquivo `LiveNowDC-vX.Y.Z-win32-x64.zip`. O próprio app consulta a última Release daqui para se atualizar (veja **Atualização automática**).
+
+## Versão atual — v1.1.0
+
+| Item | Valor |
+| --- | --- |
+| Download direto | [LiveNowDC-v1.1.0-win32-x64.zip](https://github.com/gfmir100/LiveNowDC-Updates/releases/download/v1.1.0/LiveNowDC-v1.1.0-win32-x64.zip) |
+| Tamanho do ZIP | 158,0 MB (165.632.304 bytes) |
+| SHA-256 do ZIP | `8332c25d7f2a6ae61c80844290b30079e57e13bc3b604296cd39563dbb0ec50d` |
+| Requisitos | Windows 10/11 x64 · Discord Desktop |
+| Conteúdo | `LiveNowDC.exe`, `resources\` (app, `WindowTracker.exe`, Electron com suporte a PeerJS/WebRTC), `server\`, `version.json`, `README.md`, `RELEASE_NOTES.md` |
+
+Para conferir o arquivo baixado no PowerShell:
+
+```powershell
+Get-FileHash .\LiveNowDC-v1.1.0-win32-x64.zip -Algorithm SHA256
+```
+
+O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:8332c25d...` informado na Release e conferido pelo atualizador automático).
+
+## Novidades da v1.1.0
+
+- **Salas online simples — criar sala, mandar convite, entrar:** acabou a configuração de LAN, porta ou servidor no fluxo normal. O host clica em **Criar sala**, copia o convite (só o código de 6 caracteres) e manda para a outra pessoa; ela cola o convite ou o código no campo único **Entrar na sala** e clica em Entrar. Funciona entre redes diferentes.
+  - A sinalização usa o serviço público PeerJS (`0.peerjs.com`) apenas para host e convidado se encontrarem; **o vídeo vai direto do host para cada convidado por WebRTC**.
+  - O botão sobreposto também cria a sala online direto pelo Discord (**Criar sala e transmitir**).
+- **Botão sobreposto no formato do botão do Discord:** o overlay agora desenha um **botão retangular** (padrão **84×30 px**, cinza-escuro, cantos arredondados, ícone branco) em vez de um círculo, para encaixar no botão de transmissão do Discord e o clique cair no lugar certo. No modo **Ajustar âncoras** ele pode ser movido e **redimensionado pela alça do canto** para ficar exatamente do tamanho do botão real.
+- **Atualização automática pelo GitHub:** o app verifica a última Release deste repositório no máximo 1× a cada 24 h, mostra o aviso no painel/bandeja, baixa o ZIP com progresso, confere tamanho e SHA-256 contra o *digest* da Release, instala e reabre já atualizado. Também há verificação manual em **Configurações → Atualizações (GitHub)** e o botão **Página da release**.
 
 ## Baixar e executar
 
@@ -26,64 +52,62 @@ Este é o **canal público de atualizações e downloads** do LiveNowDC.
 2. Extraia o ZIP para uma pasta de sua preferência.
 3. Execute **`LiveNowDC.exe`**. Não separe o executável da pasta `resources\` que vem junto.
 4. **Requisitos:** Windows 10/11 x64 e o **Discord Desktop** (o Discord no navegador não é usado). Não é preciso instalar Node, .NET, Electron nem qualquer outro programa — o pacote é portátil.
+5. O executável não tem assinatura digital paga; se o Windows SmartScreen mostrar um aviso, clique em **Mais informações → Executar assim mesmo**.
 
-> Ao usar uma sala LAN pela primeira vez como host, o Windows Firewall pode pedir permissão para o `LiveNowDC.exe`. Permita apenas em **Redes privadas** (deixe “Redes públicas” desmarcado).
-
-## Versão atual — v1.0.0
-
-| Item | Valor |
-| --- | --- |
-| Download direto | [LiveNowDC-v1.0.0-win32-x64.zip](https://github.com/gfmir100/LiveNowDC-Updates/releases/download/v1.0.0/LiveNowDC-v1.0.0-win32-x64.zip) |
-| Tamanho do ZIP | `157,1 MB` |
-| SHA-256 do ZIP | `f40e9483e970ca750e60822d5d9b09794f9b9ad8a0882d66c6ca27188f4b7fdf` |
-| Requisitos | Windows 10/11 x64 · Discord Desktop |
-| Conteúdo | `LiveNowDC.exe`, `resources\` (app, `WindowTracker.exe`, Electron), `server\` (servidor de sinalização standalone), `README.md`, `RELEASE_NOTES.md` |
-
-Para conferir o arquivo baixado no PowerShell:
-
-```powershell
-Get-FileHash .\LiveNowDC-v1.0.0-win32-x64.zip -Algorithm SHA256
-```
-
-O resultado deve ser o SHA-256 da tabela acima.
+> As salas online só fazem conexões de saída (PeerJS/STUN/TURN), então normalmente não precisam de liberação no Firewall. Se você usar um convite/servidor próprio com relay WebSocket, permita o `LiveNowDC.exe` apenas em **Redes privadas**.
 
 ## Como usar em 3 passos
 
-1. **Ajuste as âncoras:** abra o Discord Desktop (não minimizado), abra o LiveNowDC e clique em **Ajustar âncoras**. Arraste o botão azul até o símbolo de transmissão do Discord e a área verde até o palco onde o vídeo aparece; clique em **Salvar e concluir**. As posições acompanham o tamanho da janela.
-2. **Crie ou entre em uma sala:** no painel, em **Sala**, escolha **Neste computador (LAN)** (mesma rede, sem internet) ou **Servidor personalizado** (internet) e clique em **Criar sala**. Envie o convite copiado para os convidados; eles colam o texto no campo “Servidor ou convite” e clicam em **Entrar na sala**.
-3. **Transmita ou assista:** com o Discord em primeiro plano, clique no botão sobreposto ao símbolo de transmissão, escolha a tela ou janela e a qualidade (`1080p • 60 fps` é o padrão) e clique em **Iniciar transmissão**. O vídeo aparece na área ancorada para o host (prévia local) e para os convidados (ao vivo), com estatísticas e controles ao passar o mouse.
+1. **Encaixe o botão e a área do vídeo:** abra o Discord Desktop (não minimizado), abra o LiveNowDC e clique em **Ajustar âncoras**. Arraste o botão azul até o botão de transmissão do Discord e use a alça do canto para deixá-lo do mesmo tamanho (o rótulo mostra a medida, ex.: `Botão de compartilhar · 84 × 30 px`). Leve a área verde até o palco onde o vídeo aparece e clique em **Salvar e concluir**. As posições acompanham o tamanho da janela.
+2. **Crie a sala e mande o convite:** no painel, em **Sala**, clique em **Criar sala** e depois em **Copiar convite**. O convite é só o código:
+   ```text
+   LiveNowDC — convite para a sala
+   Código: ABC234
+   ```
+   Envie para a outra pessoa (WhatsApp, Discord, etc.). Se o código já estiver em uso, clique em **Gerar outro**.
+3. **Convidado entra / host transmite:** o convidado abre **Sala → Entrar na sala**, cola o convite (ou só o código) e clica em **Entrar na sala**. Com o Discord em primeiro plano, o host clica no botão sobreposto, escolhe a tela ou janela, a qualidade (`1080p • 60 fps` é o padrão) e **Iniciar transmissão**. O vídeo aparece na área ancorada para o host (prévia local) e para os convidados (ao vivo), com estatísticas e controles ao passar o mouse.
+
+## Atualização automática
+
+- **Ao iniciar:** no máximo 1× a cada 24 h, o app consulta a última Release pública deste repositório pela API pública do GitHub (sem token e sem telemetria). Se houver versão nova, aparece um balão na bandeja e uma faixa no painel com **Atualizar agora**.
+- **Manual:** painel → **Configurações → Atualizações (GitHub)** → **Verificar atualizações**, ou menu da bandeja → **Verificar atualizações…**. O cartão mostra versão atual, última versão, data, notas da Release e os botões **Baixar e instalar agora** / **Página da release**.
+- **Download e instalação:** o ZIP é baixado com barra de progresso para `%APPDATA%\LiveNowDC\updates\` e conferido (tamanho + SHA-256 contra o digest da Release). Depois o app fecha, um script oculto extrai o ZIP, valida `version.json`/`LiveNowDC.exe`/`resources\app.asar`, copia os arquivos para a pasta do app e reabre `LiveNowDC.exe --updated-to vX.Y.Z`. Ao voltar, o painel avisa que o app foi atualizado.
+- **Se algo falhar:** o ZIP é descartado, o erro aparece no painel e o log fica em `%APPDATA%\LiveNowDC\updates\last-update.log`. Se a pasta do app não permitir gravação, use o botão **Página da release**, feche o app e substitua a pasta manualmente (o `settings.json` fica em `%APPDATA%\LiveNowDC`, não na pasta do app).
+- Dá para desligar a verificação ao iniciar e trocar o repositório de atualizações (`dono/repo`) no próprio cartão de atualizações.
 
 ## O que o app faz
 
-- **Máscara transparente ancorada ao Discord:** desenha apenas o botão sobre o símbolo de transmissão, a folha de opções ligada a ele e a área de vídeo no palco da transmissão. O resto do Discord continua recebendo os cliques normalmente.
+- **Máscara transparente ancorada ao Discord:** desenha apenas o botão sobre o botão de transmissão, a folha de opções ligada a ele e a área de vídeo no palco da transmissão. O resto do Discord continua recebendo os cliques normalmente.
 - **Condicionado à janela do Discord:** o overlay some quando outra janela fica em primeiro plano e volta ao retornar para o Discord; se o Discord for minimizado, ele some. A opção “Fixar overlay sempre visível” existe, mas vem desligada.
-- **Responsivo:** botão e área de vídeo são salvos em proporção (0 a 1) e recalculados quando a janela do Discord é movida ou redimensionada.
-- **Salas LAN sem internet:** o host sobe o servidor de sinalização embutido e transmite para até **6 espectadores**. Nesse modo, nenhum servidor STUN/TURN externo é usado.
-- **Salas pela internet:** modo com servidor personalizado (`ws://`/`wss://`) e configuração de STUN/TURN no painel. A pasta `server\` do pacote traz o servidor de sinalização standalone para instalar em um VPS.
-- **Transmissão WebRTC ponto a ponto:** presets `1080p60` (padrão, até 12 Mbps por espectador), `1080p30`, `720p60` e `720p30`; preferência por H.264 (aceleração por hardware quando disponível), com VP9, VP8 e AV1 como alternativas; estatísticas reais de resolução, fps, bitrate, codec, latência e quadros.
-- **Privacidade:** sem telemetria, sem conta, sem login e sem injeção no Discord. O vídeo vai direto do host para cada convidado (DTLS‑SRTP); o servidor de sinalização só repassa oferta, resposta e candidatos ICE. As configurações ficam em `%APPDATA%\LiveNowDC\settings.json`.
+- **Responsivo:** o botão mantém o tamanho em pixels (84×30 por padrão, ajustável) e o centro acompanha a proporção da janela; a área de vídeo também acompanha o tamanho da janela. O vídeo mantém a proporção original (16:9, 16:10 etc.) com barras pretas quando necessário.
+- **Salas online para até 6 espectadores:** o host transmite para cada convidado por WebRTC (topologia em estrela). Presets `1080p60` (padrão, até 12 Mbps por espectador), `1080p30`, `720p60` e `720p30`; preferência por H.264 (aceleração por hardware quando disponível), com VP9, VP8 e AV1 como alternativas; estatísticas reais de resolução, fps, bitrate, codec, latência e quadros.
+- **Conexões entre redes diferentes:** STUN ligado por padrão (`stun:stun.l.google.com:19302`) e TURN opcional configurável em **Configurações → Conexões online** para redes com NAT restritivo.
 
-## Atualizações
+## Privacidade
 
-- **Baixe sempre a versão mais recente em [Releases](../../releases/latest).** O link “latest” aponta automaticamente para a última versão publicada.
-- Cada versão tem suas próprias notas na página da Release e o arquivo `RELEASE_NOTES.md` dentro do ZIP.
-- O pacote é portátil e não possui instalador nem substituição automática de arquivos: para atualizar, feche o LiveNowDC (ícone da bandeja → **Sair do LiveNowDC**), extraia o novo ZIP e substitua a pasta antiga. Suas configurações em `%APPDATA%\LiveNowDC\settings.json` são preservadas.
+- **Sem telemetria, sem conta, sem login e sem injeção no Discord.** O app não lê mensagens, não se conecta à sua conta e não modifica os arquivos do Discord.
+- **Salas online:** o código da sala e a sinalização (oferta/resposta SDP e candidatos ICE) passam pelo serviço público PeerJS (`0.peerjs.com`). O vídeo **não** passa por lá nem por servidores STUN/TURN: vai direto do host para cada convidado, criptografado pelo WebRTC (DTLS‑SRTP).
+- **Atualizações:** a verificação consulta somente a API pública do GitHub neste repositório e o download vai direto para o asset oficial da Release. Nenhum dado seu é enviado.
+- **Arquivos locais:** configurações em `%APPDATA%\LiveNowDC\settings.json`; atualizações em `%APPDATA%\LiveNowDC\updates\`.
 
 ## Limitações conhecidas
 
 - **Somente vídeo** (sem áudio do sistema ou microfone): a voz continua pelo próprio Discord.
 - **Até 6 espectadores por sala**; o upload do host cresce com o número de espectadores.
-- **Internet** exige um servidor de sinalização acessível aos participantes e, em muitos NATs, TURN configurado.
+- **Salas online dependem de internet e do serviço público PeerJS/STUN:** em redes muito restritivas pode ser necessário configurar TURN. O PeerJS Cloud é um serviço público de terceiros; se ele estiver indisponível, a sala não conecta (o vídeo, quando conecta, continua indo direto entre os participantes).
 - **Contexto de chamada:** o app não lê a interface do Discord. O botão sobreposto aparece sempre que o Discord está em primeiro plano; fora de uma chamada, oculte o overlay pela bandeja ou em **Aparência**.
-- **Calibração:** mudanças grandes de layout, zoom ou tema do Discord podem exigir refazer o ajuste das âncoras.
+- **Calibração:** mudanças grandes de layout, zoom ou tema do Discord podem exigir refazer o ajuste das âncoras e o tamanho do botão.
+- **Atualização automática:** funciona no app empacotado e em pasta gravável; o GitHub limita consultas anônimas (o app consulta no máximo 1×/24 h).
 - **Somente Windows x64** (Windows 10/11) com Discord Desktop.
 
 ## Problemas comuns
 
 - **O overlay não aparece:** confirme que o Discord Desktop está aberto e não minimizado, que ele é a janela ativa, que o painel do LiveNowDC não está na frente e que **Mostrar overlay sobre o Discord** está ligado em **Aparência** (ou na bandeja).
+- **Cliquei no lugar errado / o botão não cobre o botão do Discord:** refaça **Ajustar âncoras** e redimensione o botão azul pela alça do canto para ficar exatamente do tamanho do botão de transmissão do Discord.
+- **O convidado não entra na sala online:** confira o código (6 caracteres, sem `I`, `O`, `0` ou `1`), se o host está com a sala aberta e com internet. Se o código já estiver em uso, o host clica em **Gerar outro**. Em redes com NAT muito restritivo, configure **TURN** nos dois lados.
 - **O overlay não some ao trocar de janela:** desligue **Fixar overlay sempre visível** em **Aparência** ou na bandeja.
-- **Convidado não conecta na LAN:** confira endereço e código do convite, se estão na mesma rede, se o Firewall do host permite `LiveNowDC.exe` em **Redes privadas** e se a rede não isola clientes (Wi‑Fi de hotel/visitantes).
-- **Conecta no servidor personalizado, mas o vídeo não chega:** verifique STUN/TURN em **Configurações**, se o servidor está acessível em `wss://` e se a rede/VPS não bloqueia UDP.
+- **A atualização não aparece:** clique em **Configurações → Atualizações (GitHub) → Verificar atualizações**. Se o GitHub limitar as consultas, aguarde ou use **Página da release**.
+- **A instalação da atualização falhou:** o ZIP é descartado e a pasta do app não é alterada; veja o erro no painel e o log em `%APPDATA%\LiveNowDC\updates\last-update.log`. Se necessário, baixe o ZIP pela **Página da release**, feche o app e substitua a pasta manualmente.
 - **Tela preta em uma janela:** alguns apps com DRM não permitem captura; escolha a tela inteira ou outra janela.
 
 ## Aviso de marcas
