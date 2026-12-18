@@ -34,8 +34,8 @@ Este é o **canal público de atualizações e downloads** do LiveNowDC.
 | Item | Valor |
 | --- | --- |
 | Download direto | [LiveNowDC-v1.0.0-win32-x64.zip](https://github.com/gfmir100/LiveNowDC-Updates/releases/download/v1.0.0/LiveNowDC-v1.0.0-win32-x64.zip) |
-| Tamanho do ZIP | `{{ZIP_SIZE}}` |
-| SHA-256 do ZIP | `{{ZIP_SHA256}}` |
+| Tamanho do ZIP | `157,1 MB (164.761.984 bytes)` |
+| SHA-256 do ZIP | `f40e9483e970ca750e60822d5d9b09794f9b9ad8a0882d66c6ca27188f4b7fdf` |
 | Requisitos | Windows 10/11 x64 · Discord Desktop |
 | Conteúdo | `LiveNowDC.exe`, `resources\` (app, `WindowTracker.exe`, Electron), `server\` (servidor de sinalização standalone), `README.md`, `RELEASE_NOTES.md` |
 
