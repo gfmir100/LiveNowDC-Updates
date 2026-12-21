@@ -7,7 +7,7 @@
 <p align="center">Overlay de transmissão de tela ancorado ao Discord Desktop, com salas online simples e transmissão WebRTC ponto a ponto de até 1080p a 60 fps.</p>
 
 <p align="center">
-  <a href="https://github.com/gfmir100/LiveNowDC-Updates/releases/latest"><strong>⬇️ Baixar a versão mais recente (v1.2.0)</strong></a>
+  <a href="https://github.com/gfmir100/LiveNowDC-Updates/releases/latest"><strong>⬇️ Baixar a versão mais recente (v1.3.0)</strong></a>
 </p>
 
 ---
@@ -20,37 +20,38 @@ Este é o **canal público de atualizações e downloads** do LiveNowDC.
 - O **código-fonte é privado** e não é publicado neste repositório.
 - Cada nova versão é publicada como uma Release com o arquivo `LiveNowDC-vX.Y.Z-win32-x64.zip`. O próprio app consulta a última Release daqui para se atualizar (veja **Atualização automática**).
 
-## Versão atual — v1.2.0
+## Versão atual — v1.3.0
 
 | Item | Valor |
 | --- | --- |
-| Download direto | [LiveNowDC-v1.2.0-win32-x64.zip](https://github.com/gfmir100/LiveNowDC-Updates/releases/download/v1.2.0/LiveNowDC-v1.2.0-win32-x64.zip) |
-| Tamanho do ZIP | 158,0 MB (165.636.098 bytes) |
-| SHA-256 do ZIP | `aefafdaff87462bb13f1596e0c0ce7a943fa87e18ff2ee4d9bd5ba08a815c328` |
+| Download direto | [LiveNowDC-v1.3.0-win32-x64.zip](https://github.com/gfmir100/LiveNowDC-Updates/releases/download/v1.3.0/LiveNowDC-v1.3.0-win32-x64.zip) |
+| Tamanho do ZIP | 158,0 MB (165.639.804 bytes) |
+| SHA-256 do ZIP | `0aef85bfa187172c20a9aa3d9b79e452141d309dfb0b903a58967ae180adaae5` |
 | Requisitos | Windows 10/11 x64 · Discord Desktop |
 | Conteúdo | `LiveNowDC.exe`, `resources\` (app, `WindowTracker.exe`, Electron com suporte a PeerJS/WebRTC), `server\`, `version.json`, `README.md`, `RELEASE_NOTES.md` |
 
 Para conferir o arquivo baixado no PowerShell:
 
 ```powershell
-Get-FileHash .\LiveNowDC-v1.2.0-win32-x64.zip -Algorithm SHA256
+Get-FileHash .\LiveNowDC-v1.3.0-win32-x64.zip -Algorithm SHA256
 ```
 
-O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:aefafdaf...` informado na Release e conferido pelo atualizador automático).
+O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:0aef85bf...` informado na Release e conferido pelo atualizador automático).
 
-> **Quem já usa o LiveNowDC:** a partir da v1.1.0, a atualização é feita **dentro do próprio app**, sem abrir link externo e sem baixar nada por fora — ao encontrar a v1.2.0, o app baixa o pacote em segundo plano e basta clicar em **Reiniciar e atualizar agora**. Quem ainda estiver na v1.0.0 baixa o ZIP novo uma única vez.
+> **Quem já usa o LiveNowDC:** quem está na v1.2.0 ou anterior recebe a v1.3.0 **dentro do próprio app**, sem abrir link externo nem baixar nada por fora — basta clicar em **Reiniciar e atualizar agora** / **Atualizar agora**. Quem ainda estiver na v1.0.0 baixa o ZIP novo uma única vez.
 
-## Novidades da v1.2.0
+## Novidades da v1.3.0
 
-- **Entrar na sala direto pelo botão sobreposto (sem abrir o painel):** a folha que abre ao clicar no botão, quando não há sala, agora tem o campo **Entrar na sala de alguém** e o botão **Entrar** (também funciona com `Enter`).
-  - Digite/cole o convite inteiro ou só o código de 6 caracteres; o código é validado ali mesmo (mostrando o erro na própria folha se estiver inválido) e a sala abre direto no overlay.
-  - O botão **Criar sala e transmitir** continua na mesma folha, como ação secundária.
-- **Atualização automática direto pelo app, sem link externo e sem download manual:**
-  - ao encontrar versão nova na verificação silenciosa (no máximo 1×/24 h) ou manual, o app **baixa o ZIP automaticamente em segundo plano**, com barra de progresso na faixa e no cartão de atualizações;
-  - ao terminar, confere **tamanho e SHA-256** contra o digest da Release e valida `version.json`, `LiveNowDC.exe` e `resources\app.asar`; o botão principal vira **Reiniciar e atualizar agora** — um clique fecha o app, aplica a atualização por um script PowerShell oculto e reabre já na versão nova (`--updated-to vX.Y.Z`), com o aviso “LiveNowDC atualizado”;
-  - se o app for fechado antes de reiniciar, o pacote já verificado fica guardado em `%APPDATA%\LiveNowDC\updates\` (`pending-update.json` + ZIP) e é **reaproveitado na próxima abertura sem baixar de novo**;
-  - em falha, o ZIP é descartado, o erro aparece no painel e o botão **Tentar novamente** refaz o processo; a **Página da release (alternativa)** só aparece nos casos raros em que a instalação pelo app não é possível (ex.: pasta do app sem permissão de gravação).
-- **Continua da 1.1.0:** salas online simples (criar sala → mandar o convite com código → entrar, entre redes diferentes), botão sobreposto retangular no formato do botão do Discord (84×30 px por padrão, móvel e redimensionável na calibração) e transmissão WebRTC ponto a ponto até 1080p60.
+- **Convidados também transmitem na mesma sala (um por vez):** não é só o host. Quem entrou para assistir pode compartilhar a própria tela com todos os outros participantes, sem sair da sala e sem criar outra.
+  - Na folha do botão sobreposto, o convidado agora vê **Transmitir minha tela** (ou **Transmitir minha tela também** quando já está assistindo a alguém). Ao clicar, escolhe a tela/janela e a qualidade na mesma folha do host e inicia a transmissão.
+  - O vídeo vai direto de quem transmite para cada espectador por WebRTC: quando quem transmite é um convidado, o host recebe direto e os demais convidados recebem com a sinalização encaminhada pelo host — **o vídeo não passa pelo host**.
+  - **Troca de apresentador sem encerrar a sala:** se alguém começa a transmitir enquanto outra pessoa já transmite (o host ou outro convidado), a nova transmissão assume automaticamente; quem estava transmitindo para de capturar e passa a assistir, e os espectadores trocam para o novo vídeo.
+  - Quem está transmitindo vê a **prévia local** com **Transmitindo**, estatísticas e **Parar transmissão** (no vídeo e na folha); quem assiste vê **Ao vivo** e o nome de quem transmite nos detalhes. A folha de quem está assistindo mostra quem está transmitindo e permite assumir a transmissão.
+  - **Parar transmissão** encerra só a transmissão da pessoa (a sala continua); sair da sala ou o host encerrar a sala interrompe a transmissão de quem estava transmitindo e avisa os demais.
+  - Disponível nas **salas online** (convites só com código). Em convites antigos com `Servidor: ...` (relay legado), apenas o host transmite.
+- **Painel atualizado:** os selos e dicas mostram **Transmitindo**, **Assistindo**, **Sala aberta** ou **Conectado** conforme o papel de cada um, deixando claro que o participante pode assistir e transmitir.
+- **Continua da v1.2.0:** entrar na sala direto pelo botão sobreposto (código/convite + **Entrar**, sem abrir o painel) e atualização automática toda dentro do app (**Reiniciar e atualizar agora**, com download em segundo plano, validação de tamanho/SHA-256 e reaproveitamento do pacote pendente).
+- **Continua da v1.1.0:** salas online simples (criar sala → mandar o convite com código → entrar, entre redes diferentes), botão sobreposto retangular no formato do botão do Discord (84×30 px por padrão, móvel e redimensionável na calibração) e transmissão WebRTC ponto a ponto até 1080p60.
 
 ## Baixar e executar
 
@@ -71,7 +72,7 @@ O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:aefafda
    Código: ABC234
    ```
    Envie para a outra pessoa (WhatsApp, Discord, etc.). Se o código já estiver em uso, clique em **Gerar outro**.
-3. **Convidado entra / host transmite:** com o Discord em primeiro plano, o convidado clica no botão sobreposto, digita/cola o convite (ou só o código) no campo **Entrar na sala de alguém** e clica em **Entrar** — entra ali mesmo no overlay, sem abrir o painel. (O painel → **Sala** também tem o campo **Cole o convite ou digite o código** → **Entrar na sala**.) Com a sala aberta, o host escolhe a tela ou janela, a qualidade (`1080p • 60 fps` é o padrão) e **Iniciar transmissão**. O vídeo aparece na área ancorada para o host (prévia local) e para os convidados (ao vivo), com estatísticas e controles ao passar o mouse.
+3. **Entrem na sala, assistam e transmitam:** com o Discord em primeiro plano, quem entra clica no botão sobreposto, digita/cola o convite (ou só o código) no campo **Entrar na sala de alguém** e clica em **Entrar** — entra ali mesmo no overlay, sem abrir o painel. Para transmitir, qualquer participante (host ou convidado) escolhe a tela/janela, a qualidade (`1080p • 60 fps` é o padrão) e **Iniciar transmissão**; no convidado, basta clicar em **Transmitir minha tela** na folha. O vídeo aparece na área ancorada para quem transmite (prévia local) e para os demais (ao vivo), com estatísticas e controles ao passar o mouse. Se alguém começar a transmitir enquanto outra pessoa transmite, a nova transmissão assume e a anterior para automaticamente.
 
 ## Atualização automática
 
@@ -88,20 +89,21 @@ O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:aefafda
 - **Máscara transparente ancorada ao Discord:** desenha apenas o botão sobre o botão de transmissão, a folha de opções ligada a ele e a área de vídeo no palco da transmissão. O resto do Discord continua recebendo os cliques normalmente.
 - **Condicionado à janela do Discord:** o overlay some quando outra janela fica em primeiro plano e volta ao retornar para o Discord; se o Discord for minimizado, ele some. A opção “Fixar overlay sempre visível” existe, mas vem desligada.
 - **Responsivo:** o botão mantém o tamanho em pixels (84×30 por padrão, ajustável) e o centro acompanha a proporção da janela; a área de vídeo também acompanha o tamanho da janela. O vídeo mantém a proporção original (16:9, 16:10 etc.) com barras pretas quando necessário.
-- **Salas online para até 6 espectadores:** o host transmite para cada convidado por WebRTC (topologia em estrela). Presets `1080p60` (padrão, até 12 Mbps por espectador), `1080p30`, `720p60` e `720p30`; preferência por H.264 (aceleração por hardware quando disponível), com VP9, VP8 e AV1 como alternativas; estatísticas reais de resolução, fps, bitrate, codec, latência e quadros.
+- **Salas online para até 6 convidados (7 pessoas com o host):** qualquer participante pode transmitir, uma transmissão ativa por vez, com topologia em estrela (um fluxo WebRTC por espectador). Presets `1080p60` (padrão, até 12 Mbps por espectador), `1080p30`, `720p60` e `720p30`; preferência por H.264 (aceleração por hardware quando disponível), com VP9, VP8 e AV1 como alternativas; estatísticas reais de resolução, fps, bitrate, codec, latência e quadros.
 - **Conexões entre redes diferentes:** STUN ligado por padrão (`stun:stun.l.google.com:19302`) e TURN opcional configurável em **Configurações → Conexões online** para redes com NAT restritivo.
 
 ## Privacidade
 
 - **Sem telemetria, sem conta, sem login e sem injeção no Discord.** O app não lê mensagens, não se conecta à sua conta e não modifica os arquivos do Discord.
-- **Salas online:** o código da sala e a sinalização (oferta/resposta SDP e candidatos ICE) passam pelo serviço público PeerJS (`0.peerjs.com`). O vídeo **não** passa por lá nem por servidores STUN/TURN: vai direto do host para cada convidado, criptografado pelo WebRTC (DTLS‑SRTP).
+- **Salas online:** o código da sala e a sinalização (oferta/resposta SDP e candidatos ICE) passam pelo serviço público PeerJS (`0.peerjs.com`), com o host encaminhando ofertas/respostas/ICE entre convidados quando quem transmite é um convidado. O vídeo **não** passa por lá nem por servidores STUN/TURN: vai direto de quem está transmitindo para cada espectador, criptografado pelo WebRTC (DTLS‑SRTP).
 - **Atualizações:** a verificação consulta somente a API pública do GitHub neste repositório e o download vai direto para o asset oficial da Release. Nenhum dado seu é enviado.
 - **Arquivos locais:** configurações em `%APPDATA%\LiveNowDC\settings.json`; atualizações em `%APPDATA%\LiveNowDC\updates\`.
 
 ## Limitações conhecidas
 
 - **Somente vídeo** (sem áudio do sistema ou microfone): a voz continua pelo próprio Discord.
-- **Até 6 espectadores por sala**; o upload do host cresce com o número de espectadores.
+- **Até 6 convidados por sala (7 pessoas com o host)**; **uma transmissão ativa por vez** e o upload de quem transmite cresce com o número de espectadores.
+- **Transmissão de convidados nas salas online:** funciona nas salas online (convites só com código). Em convites antigos com `Servidor: ...` (relay legado), apenas o host transmite.
 - **Salas online dependem de internet e do serviço público PeerJS/STUN:** em redes muito restritivas pode ser necessário configurar TURN. O PeerJS Cloud é um serviço público de terceiros; se ele estiver indisponível, a sala não conecta (o vídeo, quando conecta, continua indo direto entre os participantes).
 - **Contexto de chamada:** o app não lê a interface do Discord. O botão sobreposto aparece sempre que o Discord está em primeiro plano; fora de uma chamada, oculte o overlay pela bandeja ou em **Aparência**.
 - **Calibração:** mudanças grandes de layout, zoom ou tema do Discord podem exigir refazer o ajuste das âncoras e o tamanho do botão.
@@ -113,6 +115,7 @@ O resultado deve ser o SHA-256 da tabela acima (o mesmo *digest* `sha256:aefafda
 - **O overlay não aparece:** confirme que o Discord Desktop está aberto e não minimizado, que ele é a janela ativa, que o painel do LiveNowDC não está na frente e que **Mostrar overlay sobre o Discord** está ligado em **Aparência** (ou na bandeja).
 - **Cliquei no lugar errado / o botão não cobre o botão do Discord:** refaça **Ajustar âncoras** e redimensione o botão azul pela alça do canto para ficar exatamente do tamanho do botão de transmissão do Discord.
 - **O convidado não entra na sala online:** confira o código (6 caracteres, sem `I`, `O`, `0` ou `1`), se o host está com a sala aberta e com internet. Se o código já estiver em uso, o host clica em **Gerar outro**. Em redes com NAT muito restritivo, configure **TURN** nos dois lados. O convidado pode entrar direto pelo botão sobreposto, digitando o código no campo **Entrar na sala de alguém**, ou pelo painel → **Sala**.
+- **O convidado não consegue transmitir:** confirme que a sala é online (convite só com código, sem linha `Servidor:`), que o botão sobreposto está visível com o Discord em primeiro plano e que a folha do convidado mostra **Transmitir minha tela** (ou **Transmitir minha tela também** quando alguém já está transmitindo). Só há uma transmissão ativa por vez: ao iniciar, a sua assume a transmissão e quem estava transmitindo passa a assistir.
 - **O overlay não some ao trocar de janela:** desligue **Fixar overlay sempre visível** em **Aparência** ou na bandeja.
 - **A atualização não aparece:** clique em **Configurações → Atualizações automáticas (GitHub) → Verificar atualizações**. Se o GitHub limitar as consultas, aguarde e tente de novo.
 - **A atualização foi baixada mas não instalou:** clique em **Reiniciar e atualizar agora** ou **Tentar novamente**. Se ainda falhar, o ZIP é descartado e a pasta do app não é alterada; veja o erro no painel e o log em `%APPDATA%\LiveNowDC\updates\last-update.log`. Só se a pasta não permitir gravação use a **Página da release (alternativa)**, feche o app e substitua a pasta manualmente.
